@@ -1,16 +1,318 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Magnus Path | Cyber Security & Consulting</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  </head>
-  <body class="antialiased overflow-x-hidden">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magnus Path | Mentors for every turn in life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#FF7A3D;
+  --orange-soft:#FFF0E6;
+  --teal:#00C2C7;
+  --green:#2ED47A;
+  --pink:#FF4F8B;
+  --ink:#141B2D;
+  --ink-soft:#4B5568;
+  --cream:#FFF8F1;
+  --white:#FFFFFF;
+  --shadow-sm:0 8px 24px rgba(20,27,45,.07);
+  --shadow-md:0 18px 46px rgba(20,27,45,.12);
+  --shadow-lg:0 28px 70px rgba(20,27,45,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{font-family:Sora,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 6%;z-index:20;backdrop-filter:blur(14px);background:rgba(255,248,241,.82);border-bottom:1px solid rgba(20,27,45,.06)}
+.logo{font-weight:800;font-size:1.4rem;letter-spacing:-.02em;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--orange)}
+nav .links{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:6px 24px}
+nav .links a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.93rem;transition:color .2s}
+nav .links a:hover{color:var(--orange)}
+.cta{background:var(--ink);color:#fff!important;padding:10px 22px;border-radius:40px;white-space:nowrap;transition:transform .25s,background .25s}
+.cta:hover{background:var(--orange)!important;transform:translateY(-1px)}
+
+/* HERO */
+.hero{position:relative;padding:118px 5% 64px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.32;pointer-events:none;animation:float 14s ease-in-out infinite}
+.b1{width:420px;height:420px;background:var(--orange);top:-110px;left:-80px}
+.b2{width:380px;height:380px;background:var(--teal);top:24%;right:-120px;animation-delay:-5s}
+.b3{width:300px;height:300px;background:var(--green);top:10%;left:45%;animation-delay:-9s;opacity:.22}
+@keyframes float{50%{transform:translate(50px,-30px) scale(1.1)}}
+
+.hero-text{position:relative;z-index:2;max-width:860px;margin:0 auto}
+.hand{font-family:Caveat,cursive;font-size:2rem;color:var(--orange);line-height:1.1}
+h1{font-size:clamp(2.2rem,5.2vw,4.2rem);line-height:1.06;letter-spacing:-.025em;margin:8px 0 18px}
+h1 .rot{position:relative;display:inline-block;color:var(--orange);transition:opacity .3s,transform .3s,color .3s}
+h1 .rot::after{content:"";position:absolute;left:2%;right:2%;bottom:.02em;height:.13em;border-radius:1em;background:currentColor;opacity:.28;transform:scaleX(0);transform-origin:left;transition:transform .55s .2s ease-out}
+h1 .rot.in::after{transform:scaleX(1)}
+h1 .rot.out{opacity:0;transform:translateY(10px)}
+.sub{font-size:1.08rem;line-height:1.7;color:var(--ink-soft);max-width:640px;margin:0 auto 28px}
+.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 28px;border-radius:40px;color:#fff;text-decoration:none;font-weight:700;font-size:.98rem;background:linear-gradient(90deg,var(--orange),var(--pink));box-shadow:0 12px 28px rgba(255,122,61,.28);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(255,122,61,.36)}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;padding:15px 26px;border-radius:40px;color:var(--ink);text-decoration:none;font-weight:700;font-size:.98rem;background:#fff;border:1.5px solid rgba(20,27,45,.12);transition:border-color .25s,transform .25s}
+.btn-ghost:hover{border-color:var(--orange);transform:translateY(-2px)}
+
+/* HERO GRAPHIC STAGE */
+.stage-frame{position:relative;z-index:2;width:min(1160px,100%);border-radius:32px;overflow:hidden;background:#FFF4E8;box-shadow:var(--shadow-lg);border:6px solid rgba(255,255,255,.88)}
+.stage-frame img,.stage-frame video{display:block;width:100%;height:auto;object-fit:cover}
+.stage-frame .hero-img-desktop{aspect-ratio:16/9;object-fit:cover}
+.stage-frame .hero-img-mobile{display:none;width:100%;height:auto}
+.stage-frame video.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+
+/* TRACKS STRIP */
+.tracks{max-width:1160px;margin:20px auto 72px;padding:0 5%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.track-card{background:#fff;border-radius:24px;padding:24px 26px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow-sm);border:1.5px solid rgba(20,27,45,.05);display:flex;flex-direction:column;gap:8px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.track-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:rgba(255,122,61,.35)}
+.track-pill{align-self:flex-start;font-size:.75rem;font-weight:700;padding:4px 12px;border-radius:30px;text-transform:uppercase;letter-spacing:.04em}
+.t-life .track-pill{background:#FFF0E6;color:var(--orange)}
+.t-cyber .track-pill{background:#E3F9FA;color:#00979C}
+.t-fin .track-pill{background:#E6FAEE;color:#1A9E56}
+.track-card h3{font-size:1.18rem;font-weight:800}
+.track-card p{font-size:.92rem;line-height:1.55;color:var(--ink-soft)}
+.track-card .go{margin-top:auto;padding-top:8px;font-weight:700;font-size:.9rem;color:var(--orange)}
+
+/* MENTOR */
+.mentor{padding:84px 6%;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center;max-width:1200px;margin:0 auto;border-radius:40px;box-shadow:var(--shadow-sm)}
+.mentor h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.1;letter-spacing:-.02em}
+.collage{position:relative;height:520px}
+.polaroid{position:absolute;background:#fff;padding:12px 12px 44px;box-shadow:var(--shadow-md);border-radius:10px;transition:transform .5s}
+.polaroid img{display:block;width:100%;height:100%;object-fit:cover;border-radius:5px}
+.polaroid span{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:Caveat,cursive;font-size:1.45rem;color:var(--ink)}
+.p1{width:62%;height:390px;left:8%;top:0;transform:rotate(-4deg)}
+.p2{width:44%;height:290px;right:2%;bottom:8px;transform:rotate(5deg)}
+.collage:hover .p1{transform:rotate(-6deg) translateX(-8px)}
+.collage:hover .p2{transform:rotate(7deg) translateX(8px)}
+.cartoon-badge{position:absolute;left:-2%;bottom:-14px;width:172px;height:172px;z-index:3;border-radius:26px;background:var(--cream);border:5px solid #fff;box-shadow:var(--shadow-md);overflow:hidden;display:grid;place-items:center;transition:transform .4s}
+.cartoon-badge:hover{transform:scale(1.05) rotate(-2deg)}
+.cartoon-badge img{width:100%;height:100%;object-fit:cover;display:block}
+.cartoon-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;text-align:center}
+.cartoon-fallback .m-circle{width:54px;height:54px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:1.5rem;display:grid;place-items:center;box-shadow:0 8px 18px rgba(255,122,61,.35)}
+.cartoon-fallback small{font-size:.74rem;font-weight:600;color:var(--ink-soft)}
+.note{position:absolute;left:-3%;bottom:164px;z-index:4;font-family:Caveat,cursive;font-size:1.45rem;color:var(--pink);background:#fff;padding:3px 14px;border-radius:30px;box-shadow:0 6px 18px rgba(0,0,0,.1);transform:rotate(-6deg)}
+.mentor p{font-size:1.03rem;line-height:1.78;color:var(--ink-soft);margin-top:16px;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 30px}
+.chips span{padding:9px 16px;border-radius:40px;font-weight:600;font-size:.88rem;background:var(--cream);border:1.5px solid #FFE0CC;color:var(--ink)}
+
+/* STORIES */
+.stories-wrap{padding:100px 5% 110px;max-width:1240px;margin:0 auto}
+.stories-head{text-align:center;margin-bottom:44px}
+.stories-head h2{font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.02em}
+.stories-head p{color:var(--ink-soft);margin-top:10px;font-size:1.02rem}
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.card{background:#fff;border-radius:28px;overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid rgba(20,27,45,.05);transform:translateY(34px);opacity:0;transition:transform .7s ease,opacity .7s ease,box-shadow .3s}
+.card.show{transform:none;opacity:1}
+.card.show:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.card:nth-child(2){transition-delay:.12s}
+.card:nth-child(3){transition-delay:.24s}
+.pic{position:relative;aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center}
+.pic.g1{background:linear-gradient(135deg,#FFD166,#FF9A4D)}
+.pic.g2{background:linear-gradient(135deg,#00C2C7,#7FE0E2)}
+.pic.g3{background:linear-gradient(135deg,#2ED47A,#A8EFC4)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:2}
+.pic .pic-fallback{z-index:1;width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.32);display:grid;place-items:center;color:#fff;font-size:1.8rem;font-weight:800}
+.card-body{padding:24px}
+.card p{font-size:1rem;line-height:1.65;color:var(--ink);margin-bottom:14px}
+.card b{display:inline-block;color:var(--orange);font-size:.9rem;font-weight:700}
+.sample{text-align:center;font-size:.82rem;color:var(--ink-soft);opacity:.7;margin-top:22px}
+
+/* COUNT */
+.count{text-align:center;padding:96px 6%;background:var(--ink);color:#fff}
+.count .num{font-size:clamp(4rem,10vw,7.5rem);font-weight:800;line-height:1;background:linear-gradient(90deg,var(--orange),var(--teal),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.count p{margin-top:14px;font-size:1.12rem;opacity:.85}
+
+/* FOOTER */
+footer{text-align:center;padding:42px 6%;color:var(--ink-soft);font-size:.92rem}
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-bottom:14px}
+.flinks a{color:var(--ink);font-weight:700;text-decoration:none}
+.flinks a:hover{color:var(--orange)}
+
+@media(max-width:920px){
+  .tracks,.stories{grid-template-columns:1fr}
+  .mentor{grid-template-columns:1fr;border-radius:28px;margin:0 4%;gap:36px;padding:56px 6%}
+  .collage{height:440px;max-width:460px;width:100%;margin:auto}
+  .p1{height:320px}.p2{height:230px}
+}
+@media(max-width:640px){
+  nav .links a:not(.cta){display:none}
+  .hand{font-size:1.6rem}
+  .stage-frame{border-radius:22px;border-width:4px}
+  .stage-frame .hero-img-desktop{display:none}
+  .stage-frame .hero-img-mobile{display:block}
+  .cartoon-badge{width:132px;height:132px}
+  .note{bottom:126px;font-size:1.25rem}
+  .polaroid span{font-size:1.15rem}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html">Magnus<span>Path</span></a>
+  <div class="links">
+    <a href="life-skills.html">Life Skills</a>
+    <a href="cyber.html">Cybersecurity</a>
+    <a href="finance.html">Financial Education</a>
+    <a href="#mentor">Your mentor</a>
+    <a class="cta" href="life-skills.html#book">Talk to a mentor</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="hero-text">
+    <div class="hand">every journey needs a guide…</div>
+    <h1>Life is easier with a mentor for your <span class="rot in" id="rot">career</span></h1>
+    <p class="sub">Whether you're 18 and unsure, or 10 years in and something feels missing, Magnus Path pairs you with mentors who understand you and help you find your way.</p>
+    <div class="hero-actions">
+      <a class="btn" href="life-skills.html#book">Talk to a mentor</a>
+      <a class="btn-ghost" href="life-skills.html">Explore Life Skills</a>
+    </div>
+  </div>
+
+  <div class="stage-frame">
+    <!-- Optional: drop the generated MP4 video at assets/hero.mp4 to animate the hero automatically -->
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero-home.jpg" src="assets/hero.mp4" onerror="this.remove()"></video>
+    <img class="hero-img-desktop" src="assets/hero-home.jpg" alt="Mentor guiding a mentee along a path through Clarity and Actions toward a trophy on a mountain peak">
+    <img class="hero-img-mobile" src="assets/hero-home-mobile.jpg" alt="Mentor showing direction along a sunny path to a mentee asking Where do I even start?">
+  </div>
+</section>
+
+<section class="tracks" aria-label="Mentoring tracks">
+  <a class="track-card t-life" href="life-skills.html">
+    <span class="track-pill">Available now</span>
+    <h3>Life Skills &amp; Career</h3>
+    <p>One-to-one clarity sessions for students, fresh graduates, and working professionals at a crossroads.</p>
+    <span class="go">Explore track →</span>
+  </a>
+  <a class="track-card t-cyber" href="cyber.html">
+    <span class="track-pill">Coming soon</span>
+    <h3>Cybersecurity</h3>
+    <p>Build a resilient, future-proof career protecting organizations and people in a connected world.</p>
+    <span class="go">Preview track →</span>
+  </a>
+  <a class="track-card t-fin" href="finance.html">
+    <span class="track-pill">Coming soon</span>
+    <h3>Financial Education</h3>
+    <p>Practical habits and long-term thinking to make money work calmly and consistently for you.</p>
+    <span class="go">Preview track →</span>
+  </a>
+</section>
+
+<section class="mentor" id="mentor">
+  <div class="collage">
+    <div class="polaroid p1"><img src="assets/amit.jpg" alt="Amit Tripathi, founder of Magnus Path"><span>that's me</span></div>
+    <div class="polaroid p2"><img src="assets/amit-tennis.jpg" alt="Amit on the tennis court"><span>weekends = tennis</span></div>
+    <div class="note">…and cartoon me!</div>
+    <div class="cartoon-badge">
+      <img src="assets/amit-cartoon.png" alt="Cartoon illustration of Amit waving" onerror="this.remove()">
+      <div class="cartoon-fallback">
+        <div class="m-circle">M</div>
+        <small>Amit</small>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="hand">meet your mentor</div>
+    <h2>Hi, I'm Amit.</h2>
+    <p>I've spent 17+ years in cybersecurity and technology risk, at Deloitte, KPMG, Target, Wells Fargo and Visa. Along the way, I've sat across the table from students, fresh MBAs and seasoned professionals at their own turning points, and helped each of them work out what was right for them.</p>
+    <p>A good life needs a good career, good health and good people around you. Magnus Path is built around exactly that.</p>
+    <div class="chips">
+      <span>17+ years in cybersecurity</span>
+      <span>500+ people mentored</span>
+      <span>Based in Bangalore</span>
+    </div>
+    <a class="btn" href="life-skills.html#book">Book a session with me</a>
+  </div>
+</section>
+
+<section class="stories-wrap" id="stories">
+  <div class="stories-head">
+    <h2>Every story is different.</h2>
+    <p>Real turning points, honest conversations, and clear next steps.</p>
+  </div>
+  <div class="stories">
+    <div class="card">
+      <div class="pic g1">
+        <img src="assets/story-student.jpg" alt="College student smiling with notebook and newfound clarity" onerror="this.remove()">
+        <div class="pic-fallback">18</div>
+      </div>
+      <div class="card-body">
+        <p>"I was 18 with no clue what to study. One conversation gave me three real options."</p>
+        <b>Student, Bangalore</b>
+      </div>
+    </div>
+    <div class="card">
+      <div class="pic g2">
+        <img src="assets/story-mba.jpg" alt="Confident MBA graduate holding laptop and portfolio" onerror="this.remove()">
+        <div class="pic-fallback">MBA</div>
+      </div>
+      <div class="card-body">
+        <p>"Post-MBA, everyone had advice. My mentor helped me find what was right for me."</p>
+        <b>MBA graduate</b>
+      </div>
+    </div>
+    <div class="card">
+      <div class="pic g3">
+        <img src="assets/story-pro.jpg" alt="Experienced working professional smiling with renewed confidence" onerror="this.remove()">
+        <div class="pic-fallback">10y</div>
+      </div>
+      <div class="card-body">
+        <p>"Ten years in, I felt stuck. Now I'm leading, and loving it again."</p>
+        <b>Working professional</b>
+      </div>
+    </div>
+  </div>
+  <p class="sample">Sample stories for layout</p>
+</section>
+
+<section class="count">
+  <div class="num" id="num">0</div>
+  <p>people have found their direction with Magnus Path</p>
+</section>
+
+<footer>
+  <div class="flinks">
+    <a href="life-skills.html">Life Skills</a>
+    <a href="cyber.html">Cybersecurity</a>
+    <a href="finance.html">Financial Education</a>
+    <a href="#stories">Stories</a>
+  </div>
+  © 2026 Magnus Path · An initiative by Amit Tripathi
+</footer>
+
+<script>
+{
+  const words=[['career','#FF7A3D'],['life','#FF4F8B'],['money','#1FA85C'],['future','#00A8AD'],['confidence','#4F6BFF']];
+  let i=0;
+  const rot=document.getElementById('rot');
+  setInterval(()=>{
+    rot.classList.add('out');rot.classList.remove('in');
+    setTimeout(()=>{
+      i=(i+1)%words.length;
+      rot.textContent=words[i][0];
+      rot.style.color=words[i][1];
+      rot.classList.remove('out');
+      requestAnimationFrame(()=>rot.classList.add('in'));
+    },300);
+  },2400);
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const t=e.target;
+    if(t.classList.contains('card'))t.classList.add('show');
+    if(t.id==='num'&&!t.dataset.done){
+      t.dataset.done=1;
+      let n=0;
+      const iv=setInterval(()=>{n+=10;t.textContent=n+'+';if(n>=500)clearInterval(iv);},20);
+    }
+  }),{threshold:.25});
+  document.querySelectorAll('.card,#num').forEach(el=>io.observe(el));
+}
+</script>
+</body>
 </html>
